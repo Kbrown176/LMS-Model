@@ -1,25 +1,25 @@
-# LMS picks · GW14 · 2026/27
+# LMS picks · GW15 · 2026/27
 
-> Generated 2026-12-04 14:33 UTC · **deadline Sat 05 Dec 11:00 UTC** · 2 lives · used: none yet
+> Generated 2026-12-08 17:56 UTC · **deadline Sat 12 Dec 13:30 UTC** · 2 lives · used: none yet
 
-## Pick: Leeds United vs Ipswich Town (H)
+## Pick: Brighton vs Everton (H)
 
-**65%** to win this week. Following the plan below, the chance of still being in after GW21 is **19.5%** with 2 lives.
+**56%** to win this week. Following the plan below, the chance of still being in after GW22 is **14.2%** with 2 lives.
 
-## This week's options, ranked by survival to GW21
+## This week's options, ranked by survival to GW22
 
-| # | Team | Opponent | Win | Alive after GW21 | vs best |
+| # | Team | Opponent | Win | Alive after GW22 | vs best |
 | ---: | --- | --- | ---: | ---: | ---: |
-| 1 | Leeds United | Ipswich Town (H) | 65% | 19.5% |  |
-| 2 | Manchester United | Coventry City (H) | 62% | 19.0% | -0.5 |
-| 3 | Bournemouth | Hull City (H) | 69% | 19.0% | -0.6 |
-| 4 | Aston Villa | Crystal Palace (H) | 58% | 18.1% | -1.5 |
-| 5 | Newcastle United | Sunderland (H) · derby | 53% | 17.0% | -2.5 |
-| 6 | Everton | Fulham (H) | 40% | 14.3% | -5.2 |
-| 7 | Brighton | Nottingham Forest (A) | 40% | 14.1% | -5.5 |
-| 8 | Manchester City | Brentford (A) | 47% | 13.8% | -5.8 |
-| 9 | Arsenal | Tottenham Hotspur (A) · derby | 47% | 13.2% | -6.4 |
-| 10 | Liverpool | Chelsea (A) | 47% | 12.6% | -7.0 |
+| 1 | Brighton | Everton (H) | 56% | 14.2% |  |
+| 2 | Tottenham Hotspur | Hull City (A) | 53% | 13.7% | -0.5 |
+| 3 | Manchester City | Chelsea (H) | 61% | 13.3% | -0.9 |
+| 4 | Aston Villa | Coventry City (A) · derby | 49% | 13.0% | -1.3 |
+| 5 | Arsenal | Bournemouth (H) | 59% | 12.5% | -1.7 |
+| 6 | Newcastle United | Ipswich Town (A) | 47% | 12.5% | -1.7 |
+| 7 | Manchester United | Crystal Palace (A) | 46% | 12.4% | -1.8 |
+| 8 | Liverpool | Leeds United (H) | 52% | 11.8% | -2.4 |
+| 9 | Brentford | Fulham (A) · derby | 41% | 11.0% | -3.2 |
+| 10 | Nottingham Forest | Sunderland (A) | 38% | 10.0% | -4.2 |
 
 Ranked by the best plan that starts with each team, not by this week alone: a team that's much more valuable in a later week can rank below a weaker pick now.
 
@@ -27,46 +27,46 @@ Ranked by the best plan that starts with each team, not by this week alone: a te
 
 | GW | Team | Opponent | Win | Still in | Based on |
 | ---: | --- | --- | ---: | ---: | --- |
-| 14 | Leeds United | Ipswich Town (H) | 65% | 100.0% | odds + model |
-| 15 | Brighton | Everton (H) | 57% | 84.7% | odds + model |
-| 16 | Manchester City | Hull City (H) | 82% | 76.2% | model |
-| 17 | Liverpool | Hull City (A) | 71% | 63.1% | model |
-| 18 | Manchester United | Sunderland (H) | 55% | 44.6% | model |
-| 19 | Arsenal | Ipswich Town (H) | 78% | 37.4% | model |
-| 20 | Nottingham Forest | Hull City (H) | 62% | 26.8% | model |
-| 21 | Bournemouth | Ipswich Town (H) | 65% | 19.5% | model |
+| 15 | Brighton | Everton (H) | 56% | 100.0% | odds + model |
+| 16 | Manchester City | Hull City (H) | 80% | 91.2% | odds + model |
+| 17 | Liverpool | Hull City (A) | 64% | 74.3% | model |
+| 18 | Chelsea | Ipswich Town (A) | 52% | 52.5% | model |
+| 19 | Brentford | Crystal Palace (H) | 68% | 40.6% | model |
+| 20 | Nottingham Forest | Hull City (H) | 60% | 28.3% | model |
+| 21 | Bournemouth | Ipswich Town (H) | 64% | 20.3% | model |
+| 22 | Arsenal | Newcastle United (H) | 63% | 14.2% | model |
 
 Only this week's pick is a commitment. The plan is redone every gameweek.
 
-## Win probability grid, GW14–21
+## Win probability grid, GW15–22
 
 Win % and opponent (CAPS = home, lower case = away). **Bold** = 60%+. Used teams are struck through.
 
-| Team | GW14 | GW15 | GW16 | GW17 | GW18 | GW19 | GW20 | GW21 |
+| Team | GW15 | GW16 | GW17 | GW18 | GW19 | GW20 | GW21 | GW22 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Liverpool | 47 che | 56 LEE | **60** TOT | **71** hul | 49 avl | **80** COV | 59 sun | **76** CRY |
-| Arsenal | 47 tot | 58 BOU | **64** MUN | **62** cry | 52 ful | **78** IPS | **60** BRE | **70** hul |
-| Manchester City | 47 bre | **63** CHE | **82** HUL | 53 new | 53 eve | **60** TOT | 42 lee | **63** NFO |
-| Brighton | 40 nfo | 57 EVE | **70** IPS | 42 ful | 37 tot | 54 MUN | 48 BOU | 37 bre |
-| Bournemouth | **69** HUL | 18 ars | **65** COV | 32 tot | 47 cry | 48 AVL | 26 bha | **65** IPS |
-| Chelsea | 29 LIV | 17 mci | 48 AVL | 52 cov | 52 ips | 52 NEW | 48 cry | 59 SUN |
-| Leeds United | **65** IPS | 20 liv | 49 FUL | 34 avl | 55 hul | 50 EVE | 30 MCI | 32 tot |
-| Brentford | 28 MCI | 37 ful | 50 NEW | 50 ips | 50 cov | **60** CRY | 16 ars | 37 BHA |
-| Manchester United | **62** COV | 45 cry | 14 ars | 45 NFO | 55 SUN | 23 bha | 48 NEW | 31 avl |
-| Aston Villa | 58 CRY | 49 cov | 29 che | 37 LEE | 27 LIV | 27 bou | 36 eve | 45 MUN |
-| Nottingham Forest | 32 BHA | 39 sun | 45 EVE | 29 mun | 32 new | 44 FUL | **62** HUL | 15 mci |
-| Newcastle United | 53 SUN | 44 ips | 26 bre | 23 MCI | 42 NFO | 26 che | 28 mun | 44 FUL |
-| Tottenham Hotspur | 25 ARS | 55 hul | 18 liv | 41 BOU | 36 BHA | 18 mci | 36 ful | 38 LEE |
-| Everton | 40 FUL | 19 bha | 26 nfo | 46 SUN | 21 MCI | 21 lee | 36 AVL | 39 cov |
-| Fulham | 31 eve | 37 BRE | 22 lee | 29 BHA | 20 ARS | 27 nfo | 35 TOT | 29 new |
-| Sunderland | 21 new | 30 NFO | 39 CRY | 22 eve | 19 mun | 47 HUL | 16 LIV | 17 che |
-| Coventry City | 17 mun | 27 AVL | 15 bou | 26 CHE | 26 BRE | 7 liv | 31 ips | 33 EVE |
-| Crystal Palace | 20 avl | 30 MUN | 31 sun | 15 ARS | 27 BOU | 18 bre | 29 CHE | 9 liv |
-| Ipswich Town | 14 lee | 32 NEW | 12 bha | 26 BRE | 26 CHE | 7 ars | 45 COV | 15 bou |
-| Hull City | 12 bou | 20 TOT | 5 mci | 11 LIV | 18 LEE | 23 sun | 15 nfo | 10 ARS |
+| Arsenal | 59 BOU | **65** MUN | **65** cry | 52 ful | **77** IPS | 56 BRE | **67** hul | **63** NEW |
+| Liverpool | 52 LEE | 53 TOT | **64** hul | 43 avl | **76** COV | 52 sun | **74** CRY | 46 mun |
+| Manchester City | **61** CHE | **80** HUL | 49 new | 53 eve | 58 TOT | 43 lee | **61** NFO | 39 bha |
+| Brentford | 41 ful | 52 NEW | 55 ips | 56 cov | **68** CRY | 19 ars | 41 BHA | 42 eve |
+| Brighton | 56 EVE | **68** IPS | 42 ful | 34 tot | 54 MUN | 48 BOU | 32 bre | 34 MCI |
+| Chelsea | 18 mci | 49 AVL | 53 cov | 52 ips | 49 NEW | 52 cry | 57 SUN | 30 lee |
+| Bournemouth | 17 ars | **65** COV | 30 tot | 50 cry | 47 AVL | 26 bha | **64** IPS | 34 nfo |
+| Tottenham Hotspur | 53 hul | 23 liv | 43 BOU | 38 BHA | 19 mci | 38 ful | 41 LEE | 50 cry |
+| Leeds United | 23 liv | 49 FUL | 33 avl | 50 hul | 49 EVE | 29 MCI | 29 tot | 43 CHE |
+| Nottingham Forest | 38 sun | 46 EVE | 31 mun | 29 new | 44 FUL | 60 HUL | 16 mci | 38 BOU |
+| Aston Villa | 49 cov | 28 che | 40 LEE | 32 LIV | 28 bou | 37 eve | 47 MUN | 36 ful |
+| Manchester United | 46 cry | 14 ars | 43 NFO | 52 SUN | 22 bha | 44 NEW | 29 avl | 30 LIV |
+| Newcastle United | 47 ips | 24 bre | 26 MCI | 43 NFO | 27 che | 32 mun | 47 FUL | 15 ars |
+| Sunderland | 30 NFO | 44 CRY | 24 eve | 21 mun | 46 HUL | 20 LIV | 18 che | 44 COV |
+| Everton | 19 bha | 26 nfo | 43 SUN | 21 MCI | 22 lee | 36 AVL | 40 cov | 30 BRE |
+| Fulham | 31 BRE | 23 lee | 29 BHA | 20 ARS | 26 nfo | 33 TOT | 26 new | 37 AVL |
+| Ipswich Town | 28 NEW | 13 bha | 23 BRE | 26 CHE | 7 ars | 46 COV | 16 bou | 49 HUL |
+| Coventry City | 27 AVL | 15 bou | 25 CHE | 22 BRE | 9 liv | 30 ips | 33 EVE | 26 sun |
+| Crystal Palace | 29 MUN | 27 sun | 13 ARS | 25 BOU | 13 bre | 25 CHE | 10 liv | 25 TOT |
+| Hull City | 21 TOT | 7 mci | 15 LIV | 21 LEE | 23 sun | 16 nfo | 11 ARS | 26 ips |
 
 ## Data
 
-- Results up to 2026-12-03; refreshed 2026-12-04T14:33:14+00:00
-- Bookmaker odds for 20 upcoming matches (Odds API requests left this month: 498)
+- Results up to 2026-12-06; refreshed 2026-12-08T17:56:13+00:00
+- Bookmaker odds for 20 upcoming matches (Odds API requests left this month: 497)
 - Update `config/entry.toml` with each pick and any lost life.
