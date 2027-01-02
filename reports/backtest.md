@@ -1,6 +1,6 @@
 # Backtest
 
-Last Man Standing replayed over 2022/23, 2023/24, 2024/25, 2025/26. A competition starts at every gameweek with at least 12 left; each strategy picks until it runs out of lives (a draw or loss costs one) or makes 20 picks. The model is refitted before every gameweek on earlier results only, and the closing odds of that gameweek and the next stand in for the odds you'd see at the deadline.
+Last Man Standing replayed over 2022/23, 2023/24, 2024/25, 2025/26. A competition starts at every gameweek with at least 12 left; each strategy picks until it runs out of lives (a draw or loss costs one) or makes 20 picks. The model is refitted before every gameweek on earlier results only, and that gameweek's closing odds stand in for the odds you'd see at the deadline.
 
 Strategies:
 
@@ -12,36 +12,37 @@ Strategies:
 
 | lives | strategy | competitions | mean | median | 5+ rounds | 10+ rounds | vs favourite | se |
 |---|---|---|---|---|---|---|---|---|
-| 1 | optimiser H=10 | 96 | 2.906 | 2.000 | 0.240 | 0.021 | 0.562 | 0.311 |
-| 1 | optimiser H=3 | 96 | 2.740 | 2.000 | 0.250 | 0.010 | 0.396 | 0.241 |
-| 1 | optimiser H=12 | 96 | 2.625 | 2.000 | 0.198 | 0.010 | 0.281 | 0.318 |
-| 1 | optimiser H=8 | 96 | 2.604 | 2.000 | 0.229 | 0.000 | 0.260 | 0.258 |
-| 1 | optimiser H=5 | 96 | 2.594 | 2.000 | 0.250 | 0.000 | 0.250 | 0.222 |
-| 1 | biggest favourite | 96 | 2.344 | 2.000 | 0.146 | 0.010 | 0.000 | 0.000 |
-| 1 | optimiser H=1 | 96 | 2.177 | 2.000 | 0.115 | 0.000 | -0.167 | 0.102 |
-| 1 | optimiser H=15 | 96 | 2.177 | 2.000 | 0.146 | 0.000 | -0.167 | 0.268 |
-| 1 | random | 1920 | 0.610 | 0.000 | 0.009 | 0.000 | -1.733 | 0.209 |
-| 2 | optimiser H=8 | 96 | 6.135 | 6.000 | 0.625 | 0.188 | 1.302 | 0.384 |
-| 2 | optimiser H=5 | 96 | 5.802 | 5.000 | 0.562 | 0.125 | 0.969 | 0.376 |
-| 2 | optimiser H=10 | 96 | 5.677 | 5.000 | 0.583 | 0.125 | 0.844 | 0.406 |
-| 2 | optimiser H=12 | 96 | 5.562 | 5.000 | 0.573 | 0.156 | 0.729 | 0.421 |
-| 2 | optimiser H=3 | 96 | 5.219 | 5.000 | 0.542 | 0.083 | 0.385 | 0.286 |
-| 2 | optimiser H=15 | 96 | 4.854 | 5.000 | 0.510 | 0.042 | 0.021 | 0.383 |
-| 2 | biggest favourite | 96 | 4.833 | 4.000 | 0.396 | 0.094 | 0.000 | 0.000 |
-| 2 | optimiser H=1 | 96 | 4.729 | 4.000 | 0.438 | 0.073 | -0.104 | 0.099 |
-| 2 | random | 1920 | 2.184 | 2.000 | 0.064 | 0.000 | -2.649 | 0.280 |
+| 1 | biggest favourite | 99 | 2.980 | 2.000 | 0.212 | 0.030 | 0.000 | 0.000 |
+| 1 | optimiser H=3 | 99 | 2.899 | 2.000 | 0.232 | 0.040 | -0.081 | 0.295 |
+| 1 | optimiser H=1 | 99 | 2.889 | 2.000 | 0.202 | 0.030 | -0.091 | 0.096 |
+| 1 | optimiser H=5 | 99 | 2.616 | 2.000 | 0.202 | 0.010 | -0.364 | 0.345 |
+| 1 | optimiser H=10 | 99 | 2.465 | 2.000 | 0.182 | 0.010 | -0.515 | 0.321 |
+| 1 | optimiser H=12 | 99 | 2.242 | 2.000 | 0.152 | 0.000 | -0.737 | 0.310 |
+| 1 | optimiser H=8 | 99 | 2.192 | 2.000 | 0.172 | 0.000 | -0.788 | 0.305 |
+| 1 | optimiser H=15 | 99 | 1.970 | 2.000 | 0.091 | 0.000 | -1.010 | 0.289 |
+| 1 | random | 1980 | 0.619 | 0.000 | 0.009 | 0.000 | -2.361 | 0.292 |
+| 2 | optimiser H=10 | 99 | 5.929 | 5.000 | 0.586 | 0.152 | 0.374 | 0.356 |
+| 2 | optimiser H=5 | 99 | 5.899 | 5.000 | 0.636 | 0.141 | 0.343 | 0.388 |
+| 2 | optimiser H=12 | 99 | 5.596 | 5.000 | 0.576 | 0.111 | 0.040 | 0.343 |
+| 2 | biggest favourite | 99 | 5.556 | 4.000 | 0.465 | 0.172 | 0.000 | 0.000 |
+| 2 | optimiser H=3 | 99 | 5.556 | 5.000 | 0.576 | 0.141 | 0.000 | 0.312 |
+| 2 | optimiser H=1 | 99 | 5.475 | 4.000 | 0.455 | 0.162 | -0.081 | 0.057 |
+| 2 | optimiser H=8 | 99 | 5.384 | 5.000 | 0.545 | 0.111 | -0.172 | 0.360 |
+| 2 | optimiser H=15 | 99 | 5.071 | 5.000 | 0.515 | 0.061 | -0.485 | 0.363 |
+| 2 | random | 1980 | 2.174 | 2.000 | 0.065 | 0.000 | -3.381 | 0.364 |
 
 ## By season (mean gameweeks survived, H=8)
 
 | lives | strategy | 2022/23 | 2023/24 | 2024/25 | 2025/26 |
 |---|---|---|---|---|---|
-| 1 | biggest favourite | 2.13 | 2.50 | 2.58 | 2.16 |
-| 1 | optimiser H=8 | 3.22 | 2.59 | 2.08 | 2.60 |
-| 2 | biggest favourite | 4.65 | 4.73 | 5.35 | 4.56 |
-| 2 | optimiser H=8 | 7.78 | 5.95 | 4.85 | 6.12 |
+| 1 | biggest favourite | 2.30 | 2.57 | 4.44 | 2.42 |
+| 1 | optimiser H=8 | 2.30 | 2.35 | 2.81 | 1.31 |
+| 2 | biggest favourite | 4.87 | 4.78 | 7.48 | 4.85 |
+| 2 | optimiser H=8 | 6.22 | 4.87 | 5.93 | 4.54 |
 
 ## Reading it
 
-- Planning ahead is where the gain is: H=1 (greedy on the same probabilities) is no better than taking the biggest favourite.
-- Too long a horizon hurts. The optimiser starts saving strong teams for weeks so far ahead that the forecasts are poor.
+- Compare `vs favourite` with its `se`. Four seasons of overlapping competitions can't separate strategies that are less than about one gameweek apart.
+- The next gameweek's odds are left out because closing odds are set after this gameweek's results. The live planner does see early prices for next week, so this is slightly harsh on the optimiser.
+- Gameweeks are rebuilt from dates, and where a cut falls depends on the order of same-day matches (fixed here as alphabetical). Other orders move the means by a few tenths of a gameweek.
 - LMS is high-variance: even the best strategy is usually out within a handful of gameweeks with one life, and season-to-season swings are large.

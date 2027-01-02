@@ -10,7 +10,8 @@ lives = 2                 # default lives; override with --lives
 # Draw = out, no team reuse. These are fixed by the competition format.
 
 [strategy]
-horizon = 8               # gameweeks to plan ahead (best in backtest: `lms backtest`)
+horizon = 8               # gameweeks to plan ahead. With 2 lives `lms backtest` can't
+                          # separate 1 to 12; with 1 life shorter looks better.
 min_win_prob = 0.0        # optional floor for any pick in the path
 # Derbies (config/derbies.csv) are always flagged. 5 seasons of PL data show no reliable
 # derby upset effect beyond what the odds already price, so neither option is on by default.
@@ -23,6 +24,6 @@ time_decay_half_life_days = 270   # older matches count for less (tuned: `lms ca
 ridge = 1.0                       # pulls teams with little data towards average
 
 [blend]
-market_weight = 0.5   # weight on bookmaker odds where they exist. Tuning is flat from 0 to 0.5
-                      # once ratings are market-adjusted; 0.5 keeps this week's odds in directly.
+market_weight = 0.5   # weight on bookmaker odds where they exist. Odds alone (1.0) score best in
+                      # tuning, but 0.5 is within 0.001 log-loss, which is inside the noise.
 adjust_ridge = 0.03   # how freely odds may nudge team ratings for later weeks (tuned)

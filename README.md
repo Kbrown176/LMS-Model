@@ -48,23 +48,27 @@ Everything below is walk-forward: before each week the model is refitted on earl
 |---|---|
 | Model alone | 0.984 |
 | Bookmaker closing odds | 0.960 |
-| Model + odds, this week | 0.958 |
+| Model + odds, this week | 0.961 |
 | Model alone, 2–9 weeks ahead | 0.999 |
-| Market-adjusted model, 2–9 weeks ahead | 0.984 |
+| Market-adjusted model, 2–9 weeks ahead | 0.991 |
 
-The model alone doesn't beat closing odds. Few models do. Its job is to carry the market's information into weeks the bookmakers haven't priced yet, and adjusting the ratings to the odds does that measurably. The model's win probabilities are well calibrated: teams it gives 60–70% won 65% of the time.
+Neither the model nor the blend beats closing odds. Few models do. The model's job is to carry the market's information into weeks the bookmakers haven't priced yet, and adjusting the ratings to the odds does that measurably (0.999 to 0.991). Its win probabilities are well calibrated: teams it gives 60–70% won 64% of the time.
 
-**Last Man Standing backtest** ([`reports/backtest.md`](reports/backtest.md)). 2022/23 to 2025/26 replayed, with a competition started at every gameweek that has at least 12 left (96 competitions per setting). Table shows mean gameweeks survived:
+An earlier version of this table had the blend ahead of closing odds, at 0.958. That was a leak in the test: each week's forecast could see the following week's closing odds, which are set after that week's results.
+
+**Last Man Standing backtest** ([`reports/backtest.md`](reports/backtest.md)). 2022/23 to 2025/26 replayed, with a competition started at every gameweek that has at least 12 left (99 competitions per setting). Table shows mean gameweeks survived:
 
 | Strategy | 1 life | 2 lives |
 |---|---|---|
 | Random unused team | 0.6 | 2.2 |
-| Biggest favourite each week | 2.3 | 4.8 |
-| Optimiser, 1 week ahead (greedy) | 2.2 | 4.7 |
-| **Optimiser, 8 weeks ahead** | **2.6** | **6.1** |
-| Optimiser, 15 weeks ahead | 2.2 | 4.9 |
+| Biggest favourite each week | 3.0 | 5.6 |
+| Optimiser, 1 week ahead (greedy) | 2.9 | 5.5 |
+| **Optimiser, 8 weeks ahead (default)** | **2.2** | **5.4** |
+| Optimiser, 15 weeks ahead | 2.0 | 5.1 |
 
-The gain comes from planning ahead: picking greedily from the same probabilities is no better than taking the favourite. Planning too far ahead throws the gain away, because the optimiser starts saving teams for weeks it can't forecast well. With two lives the 8-week optimiser lasts about 1.3 gameweeks longer than the favourite. With one life the edge is smaller and noisier.
+**There's no evidence here that the optimiser beats picking the biggest favourite.** With two lives the 8-week plan lasts 0.2 gameweeks less, well inside the noise. With one life it lasts 0.8 less. Planning 15 weeks ahead does no better, because the optimiser saves teams for weeks it can't forecast well.
+
+An earlier version showed the 8-week plan 1.3 gameweeks ahead with two lives. Most of that came from the same leak. The rest was luck in how past gameweeks were cut: same-day matches were sorted arbitrarily, so the result changed whenever the database did. Across nine other same-day orders the fixed version averages 0.2 ahead with two lives and 0.5 behind with one.
 
 ## Quick start
 
@@ -127,10 +131,11 @@ These are prices from up to a few days before the match, which are softer than c
 
 | Setting | Default | |
 |---|---|---|
-| `strategy.horizon` | 8 | Gameweeks to plan ahead (best in backtest) |
+| `strategy.horizon` | 8 | Gameweeks to plan ahead (with two lives the backtest can't separate 1 to 12) |
 | `rules.lives` | 2 | Default lives if `entry.toml` doesn't say |
 | `model.time_decay_half_life_days` | 270 | Tuned walk-forward |
-| `blend.market_weight` / `adjust_ridge` | 0.5 / 0.03 | Tuned walk-forward |
+| `blend.market_weight` | 0.5 | Within 0.001 log-loss of using the odds alone, which score best |
+| `blend.adjust_ridge` | 0.03 | Tuned walk-forward |
 | `strategy.avoid_derbies` | false | Skip derbies listed in [`config/derbies.csv`](config/derbies.csv) |
 
 Derbies are always flagged. They aren't avoided by default because five seasons of Premier League data show no derby upset effect beyond what the odds already price in.
@@ -156,15 +161,15 @@ predictions/      forecasts logged before kick-off, one file per season (append-
 ```
 
 ```bash
-pytest          # about 170 tests, no network needed
+pytest          # about 180 tests, no network needed
 ruff check .
 ```
 
 ## Limitations
 
-- **Old odds stand in for live ones.** The backtest and the blend tuning use closing odds to represent the odds you'd see before the deadline. Real pre-deadline prices are a little less sharp.
-- **Past gameweeks are approximate.** They're rebuilt from match dates, because past seasons have no official gameweek numbers in the data. Rearranged fixtures count as blank gameweeks.
-- **Promoted clubs are still overrated.** Promoted sides won 17% of their games against 21% predicted, and the bookmakers overrate them by the same amount.
+- **Old odds stand in for live ones.** The backtest and the blend tuning use closing odds to represent the odds you'd see before the deadline. Real pre-deadline prices are a little less sharp. Next week's closing odds are left out because they're set after this week's results. Live, the planner does see early prices for next week, so the backtest is slightly harsh on it.
+- **Past gameweeks are approximate.** They're rebuilt from match dates, because past seasons have no official gameweek numbers in the data. Rearranged fixtures count as blank gameweeks. Where a gameweek is cut can depend on the order of same-day matches, which is fixed as alphabetical.
+- **Promoted clubs are still overrated.** Promoted sides won 17% of their games against 22% predicted, and the bookmakers overrate them by almost as much (21%).
 - **Rules vary between competitions.** This assumes a draw costs a life, no team reuse, and a team's first fixture counts in a double gameweek. If yours differs (for example, team reuse after all 20 have been picked), the optimiser needs adjusting.
 - **Nothing beyond the horizon counts.** The plan gives no value to teams after week 8, so late in a long run it may spend a strong team that a longer view would keep.
 

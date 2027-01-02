@@ -133,19 +133,21 @@ def calibrate(
                 weights=(0.0, 0.3, 0.5, 0.7, 1.0),
                 ridges=(float("inf"), 0.3, 0.1, 0.03, 0.01),
             )
+        # At weight 1 the forecast is the odds themselves, whatever the ridge: show it once.
+        near = near[(near.market_weight < 1) | (near.adjust_ridge == float("inf"))]
         md += "\n".join(
             [
                 "",
                 "## Market blend",
                 "",
-                "Walk-forward on the tuning seasons. Each week the closing odds of the next two "
-                "weeks stand in for the odds you'd see; team ratings are nudged towards them "
+                "Walk-forward on the tuning seasons. Each week that week's closing odds stand in "
+                "for the odds you'd see; team ratings are nudged towards them "
                 "(`adjust_ridge`, inf = no nudge), then blended with this week's odds "
                 "(`market_weight`, 0 = model only, 1 = market only).",
                 "",
                 "### This week (odds available)",
                 "",
-                calibration._md_table(near.head(8), ".4f"),
+                calibration._md_table(near, ".4f"),
                 "",
                 "### 2-9 weeks ahead (no odds yet)",
                 "",

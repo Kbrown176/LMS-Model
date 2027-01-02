@@ -204,15 +204,21 @@ def evaluate(
     model_config,
     weights=(0.0, 0.5, 0.7, 0.8, 0.9, 1.0),
     ridges=(np.inf, 3.0, 1.0, 0.3),
-    lookahead_weeks: int = 2,
     horizon_weeks: int = 10,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Walk-forward tuning of the blend weight (near) and adjustment ridge (far).
 
-    Each week: fit on the past, treat the closing odds of the next `lookahead_weeks` as the
-    odds you'd see, adjust ratings for each ridge, then
+    Each week: fit on the past, treat this week's closing odds as the odds you'd see, adjust
+    ratings for each ridge, then
       - near: score this week's games for every (ridge, weight) blend
-      - far: score games 2..horizon weeks out (no odds) for every ridge.
+      - far: score games 2 to `horizon_weeks` - 1 weeks out (no odds) for every ridge.
+
+    Next week's closing odds are never used. They are set after this week's results, so they
+    would leak those results into this week's forecast. Live, next week's early prices are
+    fine to use, because they exist before this week's games are played. (Weeks run Tuesday to
+    Monday, so a team playing midweek and at the weekend still has both games' odds in one week.
+    That affects about 1 match in 9 and moves the log-loss by 0.0001.)
+
     Returns (near, far) tables of log-loss.
     """
     from lms.calibration import walk_forward_weeks  # shared week bucketing
@@ -235,14 +241,10 @@ def evaluate(
     for k, week in enumerate(week_list):
         model = DixonColes(model_config).fit(m, as_of=week, warm_start=model)
         season = test.loc[test.week == week, "season"].iloc[0]
-        seen = test[test.week.isin(week_list[k : k + lookahead_weeks]) & (test.season == season)]
         now = test[test.week == week]
-        later = test[
-            test.week.isin(week_list[k + lookahead_weeks : k + horizon_weeks])
-            & (test.season == season)
-        ]
+        later = test[test.week.isin(week_list[k + 2 : k + horizon_weeks]) & (test.season == season)]
         for rg in ridges:
-            adj = market_adjust(model, seen, rg, promoted[season])
+            adj = market_adjust(model, now, rg, promoted[season])
             p_now = model_probs(adj, now, promoted[season])
             for w in weights:
                 p = blend(p_now, now[MARKET_COLS].to_numpy(), w)

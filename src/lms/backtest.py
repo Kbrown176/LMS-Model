@@ -6,9 +6,10 @@ dates: matches join the current round until a team would appear twice. Rounds wi
 gameweeks you can pick in (like a blank/double gameweek in FPL).
 
 For each round the model is refitted on earlier matches only. The closing odds of that round
-and the next stand in for the odds you'd see before the deadline (the same setup the blend was
-tuned on). Every strategy then plays a competition starting at each round, picking until it
-runs out of lives or reaches `MAX_PICKS` (20 teams, no reuse).
+stand in for the odds you'd see before the deadline (the same setup the blend was tuned on).
+The next round's closing odds are left out: they are set after this round's results. Every
+strategy then plays a competition starting at each round, picking until it runs out of lives or
+reaches `MAX_PICKS` (20 teams, no reuse).
 """
 
 from __future__ import annotations
@@ -27,7 +28,6 @@ from lms.strategy import build_board, optimise
 MIN_ROUND_SIZE = 8
 MAX_PICKS = 20
 MIN_REMAINING = 12  # a competition needs room to run
-LOOKAHEAD_ROUNDS = 2  # rounds whose odds are known at decision time
 
 
 def assign_rounds(season_matches: pd.DataFrame) -> pd.Series:
@@ -92,7 +92,7 @@ def prepare_season(
         as_of = pl.loc[pl["round"] == rd, "date"].min()
         model = DixonColes(model_cfg).fit(m, as_of=as_of, warm_start=model)
         ahead = pl[(pl["round"] >= rd) & (pl["round"] < rd + max_horizon)]
-        seen = pl[(pl["round"] >= rd) & (pl["round"] < rd + LOOKAHEAD_ROUNDS)]
+        seen = pl[pl["round"] == rd]
         market = seen.rename(columns={"m_home": "p_home", "m_draw": "p_draw", "m_away": "p_away"})[
             ["home_id", "away_id", "p_home", "p_draw", "p_away"]
         ].assign(n_books=1)
@@ -238,8 +238,8 @@ def report_markdown(results: pd.DataFrame, horizon: int) -> str:
         f"Last Man Standing replayed over {seasons}. A competition starts at every gameweek "
         f"with at least {MIN_REMAINING} left; each strategy picks until it runs out of lives "
         f"(a draw or loss costs one) or makes {MAX_PICKS} picks. The model is refitted before "
-        "every gameweek on earlier results only, and the closing odds of that gameweek and the "
-        "next stand in for the odds you'd see at the deadline.",
+        "every gameweek on earlier results only, and that gameweek's closing odds stand in for "
+        "the odds you'd see at the deadline.",
         "",
         "Strategies:",
         "",
@@ -260,10 +260,14 @@ def report_markdown(results: pd.DataFrame, horizon: int) -> str:
         "",
         "## Reading it",
         "",
-        "- Planning ahead is where the gain is: H=1 (greedy on the same probabilities) is no "
-        "better than taking the biggest favourite.",
-        "- Too long a horizon hurts. The optimiser starts saving strong teams for weeks so far "
-        "ahead that the forecasts are poor.",
+        "- Compare `vs favourite` with its `se`. Four seasons of overlapping competitions can't "
+        "separate strategies that are less than about one gameweek apart.",
+        "- The next gameweek's odds are left out because closing odds are set after this "
+        "gameweek's results. The live planner does see early prices for next week, so this is "
+        "slightly harsh on the optimiser.",
+        "- Gameweeks are rebuilt from dates, and where a cut falls depends on the order of "
+        "same-day matches (fixed here as alphabetical). Other orders move the means by a few "
+        "tenths of a gameweek.",
         "- LMS is high-variance: even the best strategy is usually out within a handful of "
         "gameweeks with one life, and season-to-season swings are large.",
     ]
