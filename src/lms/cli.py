@@ -374,7 +374,7 @@ def market() -> None:
         md = betting.report_markdown(matches, season_codes(s.season, 4), _fit_config(s))
     REPORTS_DIR.mkdir(exist_ok=True)
     path = REPORTS_DIR / "market.md"
-    path.write_text(md)
+    path.write_text(betting.merge(path.read_text() if path.exists() else "", md))
     console.print(md)
     console.print(f"[green]✓[/green] Wrote {path.relative_to(REPORTS_DIR.parent)}")
 
