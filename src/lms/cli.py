@@ -360,6 +360,26 @@ def backtest(
 
 
 @app.command()
+def market() -> None:
+    """Test whether the raw model could have beaten the bookmakers; writes reports/market.md."""
+    from lms import betting
+    from lms.config import REPORTS_DIR
+    from lms.sources.footballdata import season_codes
+
+    s, matches, _ = _load_matches()
+    if matches.pre_home.isna().all():
+        console.print("[yellow]No pre-match odds yet. Run `lms refresh` first.[/yellow]")
+        raise typer.Exit(code=1)
+    with console.status("Walking forward and bootstrapping..."):
+        md = betting.report_markdown(matches, season_codes(s.season, 4), _fit_config(s))
+    REPORTS_DIR.mkdir(exist_ok=True)
+    path = REPORTS_DIR / "market.md"
+    path.write_text(md)
+    console.print(md)
+    console.print(f"[green]✓[/green] Wrote {path.relative_to(REPORTS_DIR.parent)}")
+
+
+@app.command()
 def report(
     top: int = typer.Option(10, help="How many of this week's options to list."),
 ) -> None:

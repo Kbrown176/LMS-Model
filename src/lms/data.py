@@ -15,7 +15,8 @@ def training_matches(conn: sqlite3.Connection, season: str) -> pd.DataFrame:
     results = store.read(
         conn,
         "SELECT season, division, date, home_id, away_id, home_goals, away_goals, "
-        "odds_home, odds_draw, odds_away FROM results",
+        "odds_home, odds_draw, odds_away, pre_home, pre_draw, pre_away, "
+        "max_home, max_draw, max_away FROM results",
     )
     late = store.read(
         conn,

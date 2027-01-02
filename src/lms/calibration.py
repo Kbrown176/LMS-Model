@@ -23,12 +23,16 @@ def walk_forward_weeks(dates: pd.Series) -> pd.Series:
     return dates.dt.to_period("W-MON").dt.start_time
 
 
-def walk_forward(matches: pd.DataFrame, test_seasons: list[str], config: FitConfig) -> pd.DataFrame:
-    """Out-of-sample model predictions for every PL match in `test_seasons`."""
+def walk_forward(
+    matches: pd.DataFrame, test_seasons: list[str], config: FitConfig, division: str = "E0"
+) -> pd.DataFrame:
+    """Out-of-sample model predictions for every match in `test_seasons` (PL by default)."""
     matches = matches.assign(date=pd.to_datetime(matches["date"]))
     # Only matches with closing odds, so model and market are scored on the same games.
     test = matches[
-        (matches.division == "E0") & matches.season.isin(test_seasons) & matches.odds_home.notna()
+        (matches.division == division)
+        & matches.season.isin(test_seasons)
+        & matches.odds_home.notna()
     ]
     weeks = walk_forward_weeks(test.date)
 
@@ -39,7 +43,7 @@ def walk_forward(matches: pd.DataFrame, test_seasons: list[str], config: FitConf
     for week_start, games in test.groupby(weeks):
         model = DixonColes(config).fit(matches, as_of=week_start, warm_start=model)
         season = games.season.iloc[0]
-        out.append(model.predict_frame(games, promoted=promoted[season]))
+        out.append(model.predict_frame(games, division, promoted[season]))
     preds = pd.concat(out, ignore_index=True)
 
     mh, md, ma = devig(preds.odds_home, preds.odds_draw, preds.odds_away)

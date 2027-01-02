@@ -28,9 +28,15 @@ CREATE TABLE IF NOT EXISTS results (
     away_id    TEXT NOT NULL REFERENCES teams(team_id),
     home_goals INTEGER NOT NULL,
     away_goals INTEGER NOT NULL,
-    odds_home  REAL,
+    odds_home  REAL,  -- bookmaker average at the close
     odds_draw  REAL,
     odds_away  REAL,
+    pre_home   REAL,  -- bookmaker average, pre-match (Friday or Tuesday afternoon)
+    pre_draw   REAL,
+    pre_away   REAL,
+    max_home   REAL,  -- best price at any bookmaker, pre-match
+    max_draw   REAL,
+    max_away   REAL,
     PRIMARY KEY (season, division, home_id, away_id)
 );
 
@@ -87,11 +93,22 @@ def connect(path: Path = DB_PATH) -> Iterator[sqlite3.Connection]:
     conn.execute("PRAGMA foreign_keys = ON")
     try:
         conn.executescript(SCHEMA)
+        _add_price_columns(conn)
         _sync_teams(conn)
         yield conn
         conn.commit()
     finally:
         conn.close()
+
+
+def _add_price_columns(conn: sqlite3.Connection) -> None:
+    """Databases made before pre-match prices were stored: add the columns, blank until the
+    next `lms refresh` fills them from the cached files."""
+    have = {row[1] for row in conn.execute("PRAGMA table_info(results)")}
+    for kind in ("pre", "max"):
+        for side in ("home", "draw", "away"):
+            if f"{kind}_{side}" not in have:
+                conn.execute(f"ALTER TABLE results ADD COLUMN {kind}_{side} REAL")
 
 
 def _sync_teams(conn: sqlite3.Connection) -> None:

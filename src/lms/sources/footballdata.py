@@ -1,4 +1,4 @@
-"""football-data.co.uk: historical results and closing odds for PL (E0) and Championship (E1).
+"""football-data.co.uk: historical results and odds for PL (E0) and Championship (E1).
 
 Completed seasons never change, so they are downloaded once and cached. The current
 season's file is refetched when the cached copy is older than `max_age_hours`.
@@ -17,8 +17,14 @@ from lms.teams import team_id
 
 BASE_URL = "https://www.football-data.co.uk/mmz4281"
 
-# Average closing odds first; fall back to average pre-match odds, then Pinnacle closing.
-_ODDS_COLUMNS = [("AvgCH", "AvgCD", "AvgCA"), ("AvgH", "AvgD", "AvgA"), ("PSCH", "PSCD", "PSCA")]
+# Pre-match prices are collected on Friday afternoon for weekend games and Tuesday afternoon for
+# midweek ones; closing prices are the last before kick-off. They are never mixed: a missing
+# price stays blank, because a closing price passed off as an early one would fake a good bet.
+_ODDS_COLUMNS = {
+    "odds": ("AvgCH", "AvgCD", "AvgCA"),  # bookmaker average at the close
+    "pre": ("AvgH", "AvgD", "AvgA"),  # bookmaker average, pre-match
+    "max": ("MaxH", "MaxD", "MaxA"),  # best price at any bookmaker, pre-match
+}
 
 
 def season_codes(current: str, history: int) -> list[str]:
@@ -46,12 +52,11 @@ def parse_results(raw: bytes | str | Path, season: str, division: str) -> pd.Dat
     df = df.dropna(subset=["HomeTeam", "AwayTeam", "FTHG", "FTAG"])
 
     source = f"football-data.co.uk {division} {season}"
-    odds_h = odds_d = odds_a = pd.Series(float("nan"), index=df.index)
-    for h, d, a in _ODDS_COLUMNS:
-        if h in df.columns:
-            odds_h = odds_h.fillna(df[h])
-            odds_d = odds_d.fillna(df[d])
-            odds_a = odds_a.fillna(df[a])
+    prices = {
+        f"{kind}_{side}": df[col].astype(float) if col in df.columns else float("nan")
+        for kind, cols in _ODDS_COLUMNS.items()
+        for side, col in zip(("home", "draw", "away"), cols, strict=True)
+    }
 
     dates = pd.to_datetime(df["Date"], dayfirst=True, format="mixed")
     out = pd.DataFrame(
@@ -63,9 +68,7 @@ def parse_results(raw: bytes | str | Path, season: str, division: str) -> pd.Dat
             "away_id": df["AwayTeam"].map(lambda n: team_id(n, source)),
             "home_goals": df["FTHG"].astype(int),
             "away_goals": df["FTAG"].astype(int),
-            "odds_home": odds_h.astype(float),
-            "odds_draw": odds_d.astype(float),
-            "odds_away": odds_a.astype(float),
+            **prices,
         }
     )
     return out.reset_index(drop=True)
