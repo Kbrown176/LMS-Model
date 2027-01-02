@@ -31,8 +31,12 @@ LOOKAHEAD_ROUNDS = 2  # rounds whose odds are known at decision time
 
 
 def assign_rounds(season_matches: pd.DataFrame) -> pd.Series:
-    """Greedy round numbers (chronological); small fragment rounds get NaN."""
-    df = season_matches.sort_values("date")
+    """Greedy round numbers (chronological); small fragment rounds get NaN.
+
+    Where a round is cut depends on the order of same-day matches, so that order is fixed.
+    Otherwise the rounds of a finished season change whenever the database does.
+    """
+    df = season_matches.sort_values(["date", "home_id"])
     rounds, current, k = [], set(), 1
     for h, a in zip(df.home_id, df.away_id, strict=True):
         if h in current or a in current:
@@ -64,7 +68,7 @@ def prepare_season(
     max_horizon: int,
 ) -> SeasonData:
     m = matches.assign(date=pd.to_datetime(matches["date"]))
-    pl = m[(m.season == season) & (m.division == "E0")].copy()
+    pl = m[(m.season == season) & (m.division == "E0")].sort_values(["date", "home_id"])
     pl["round"] = assign_rounds(pl)
     pl = pl.dropna(subset=["round"]).astype({"round": int})
     pl[["m_home", "m_draw", "m_away"]] = np.column_stack(

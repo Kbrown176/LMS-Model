@@ -20,6 +20,25 @@ def test_assign_rounds_splits_on_repeat_and_drops_fragments():
     assert np.isnan(rd.iloc[16])
 
 
+def test_rounds_do_not_depend_on_row_order():
+    """Same-day matches arrive in any order; the gameweeks must come out the same."""
+    rng = np.random.default_rng(0)
+    teams = [f"t{i:02d}" for i in range(20)]
+    rows = []
+    for rd in range(6):
+        # A weekend split over two days, then a couple of rearranged midweek games.
+        order = list(rng.permutation(teams))
+        for k in range(10):
+            day = 1 + 7 * rd + (k >= 7)
+            rows.append((f"2025-08-{day:02d}", order[2 * k], order[2 * k + 1]))
+        rows += [(f"2025-08-{5 + 7 * rd:02d}", order[0], order[5])] if rd < 4 else []
+    df = pd.DataFrame(rows, columns=["date", "home_id", "away_id"])
+    expected = assign_rounds(df)
+    for seed in range(20):
+        shuffled = df.sample(frac=1, random_state=seed)
+        pd.testing.assert_series_equal(assign_rounds(shuffled).sort_index(), expected)
+
+
 def _season():
     # Round 1: A wins, B loses. Round 2: A loses, B wins. Round 3: both win.
     won = {
