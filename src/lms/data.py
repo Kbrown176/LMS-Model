@@ -43,6 +43,15 @@ def upcoming_fixtures(conn: sqlite3.Connection, season: str) -> pd.DataFrame:
     )
 
 
+def finished_fixtures(conn: sqlite3.Connection, season: str) -> pd.DataFrame:
+    return store.read(
+        conn,
+        "SELECT kickoff_utc, home_id, away_id, home_score, away_score FROM fixtures "
+        "WHERE season = ? AND finished",
+        (season,),
+    )
+
+
 def latest_odds(conn: sqlite3.Connection) -> pd.DataFrame:
     """Most recent price per bookmaker for matches that haven't kicked off."""
     return store.read(

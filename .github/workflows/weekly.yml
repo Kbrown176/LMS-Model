@@ -39,14 +39,18 @@ jobs:
         env:
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
 
+      # Reuses the odds just fetched, so no extra Odds API request.
+      - name: Log predictions
+        run: lms log
+
       - name: Write PICKS.md
         run: lms report
 
-      - name: Commit PICKS.md
+      - name: Commit picks and predictions
         run: |
           git config user.name "Killian Brown"
           git config user.email "245885191+Kbrown176@users.noreply.github.com"
-          git add PICKS.md
+          git add PICKS.md predictions
           if git diff --cached --quiet; then
             echo "No changes"
           else

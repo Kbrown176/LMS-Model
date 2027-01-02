@@ -26,6 +26,7 @@ from scipy.stats import poisson
 from lms.model import MAX_GOALS, DixonColes
 
 PROB_COLS = ["p_home", "p_draw", "p_away"]
+RAW_COLS = ["p_raw_home", "p_raw_draw", "p_raw_away"]
 MARKET_COLS = ["m_home", "m_draw", "m_away"]
 
 
@@ -137,7 +138,9 @@ def forecast(
     """Probabilities for `fixtures` (home_id, away_id, ...).
 
     `market` is the bookmaker consensus (home_id, away_id, p_home, p_draw, p_away, n_books).
-    Adds p_home/p_draw/p_away, p_model_* columns and `source` ("blend" or "model").
+    Adds p_home/p_draw/p_away (the blend), p_model_* (the model after its ratings are nudged
+    towards the odds), p_raw_* (the model before it has seen any odds) and `source` ("blend"
+    or "model").
     """
     if market is None or market.empty:
         market = pd.DataFrame(columns=["home_id", "away_id", *PROB_COLS, "n_books"])
@@ -154,6 +157,7 @@ def forecast(
         p[has_odds] = blend(
             p_model[has_odds], df.loc[has_odds, MARKET_COLS].to_numpy(), config.market_weight
         )
+    df[RAW_COLS] = model_probs(model, df, promoted)
     df[["p_model_home", "p_model_draw", "p_model_away"]] = p_model
     df[PROB_COLS] = p
     df["source"] = np.where(has_odds, "blend", "model")

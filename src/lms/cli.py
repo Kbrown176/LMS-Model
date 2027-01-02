@@ -391,6 +391,62 @@ def report(
 
 
 @app.command()
+def log() -> None:
+    """Append today's forecasts for every upcoming match with odds to predictions/<season>.csv."""
+    from datetime import UTC, datetime
+
+    from lms import data, predictions, store
+    from lms.config import PREDICTIONS_DIR
+    from lms.forecast import upcoming
+
+    s = load_settings()
+    if not DB_PATH.exists():
+        console.print("[yellow]No database yet. Run `lms refresh` first.[/yellow]")
+        raise typer.Exit(code=1)
+    with console.status("Fitting model..."), store.connect() as conn:
+        odds = data.latest_odds(conn)
+        if odds.empty:
+            console.print("[yellow]No upcoming matches with odds; nothing logged.[/yellow]")
+            return
+        if predictions.odds_are_stale(odds, datetime.now(UTC)):
+            console.print("[red]Odds are over 6 hours old. Run `lms refresh`, then log.[/red]")
+            raise typer.Exit(code=1)
+        fc, _ = upcoming(conn, s)
+    # Time-stamp after the fit, so a match that kicks off while it runs is left out.
+    rows = predictions.snapshot(fc, datetime.now(UTC))
+    path = PREDICTIONS_DIR / f"{s.season}.csv"
+    predictions.append(rows, path)
+    console.print(f"[green]✓[/green] Logged {len(rows)} matches to {path.name}")
+
+
+@app.command()
+def score() -> None:
+    """Score the logged forecasts on finished matches (last row before each kick-off)."""
+    import pandas as pd
+
+    from lms import data, predictions, store
+    from lms.calibration import _md_table
+    from lms.config import PREDICTIONS_DIR
+
+    s = load_settings()
+    path = PREDICTIONS_DIR / f"{s.season}.csv"
+    if not path.exists() or not DB_PATH.exists():
+        console.print("[yellow]Need a log and a database: `lms refresh`, `lms log`.[/yellow]")
+        raise typer.Exit(code=1)
+    logged = pd.read_csv(path)
+    with store.connect() as conn:
+        results = data.finished_fixtures(conn, s.season)
+    scored = predictions.last_before_kickoff(logged, results)
+    missed = (results.kickoff_utc > logged.logged_utc.min()).sum() - len(scored)
+    if len(scored):
+        console.print(_md_table(predictions.score_table(scored), ".4f"))
+    console.print(
+        f"{len(scored)} finished matches scored; {missed} finished since logging began "
+        "had no forecast logged before kick-off."
+    )
+
+
+@app.command()
 def info() -> None:
     """Show version and active settings."""
     s = load_settings()
